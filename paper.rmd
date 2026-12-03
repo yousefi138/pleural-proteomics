@@ -49,6 +49,11 @@ source(file.path(paths$scripts, "tab-hits.r"))
 knitr::kable(hits, digits = 2, row.names = FALSE)
 ```
 
+Results above are from:
+
+- `protein ~ comp.out + female + age + plate` in pleural fluid
+- `protein ~ comp.out + female + age` in plasma
+
 # Figures
 
 ## Figures: Association of pleural fluid and plasma protein abundances with adverse clinical outcome 
@@ -67,6 +72,11 @@ scatter
 ```{r}
 # volcanos / scatter 
 ```
+
+Results above are from:
+
+- `protein ~ comp.out + female + age + plate` in pleural fluid
+- `protein ~ comp.out + female + age` in plasma
 
 # Supplemental Tables
 
