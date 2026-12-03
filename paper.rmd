@@ -64,6 +64,21 @@ scatter
 # volcanos / scatter 
 ```
 
+# Supplemental Tables
+
+## Supplemental Table: Charactersistics of study participants with measuresd plasma protein abundances 
+
+```{r supp_tab_one, echo=F}
+project <- "plasma"
+source(file.path(paths$scripts, "tab-one.r"))
+```
+
+```{r }
+knitr::kable(tab_mat, format = "html") |>
+	kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
+
+
 # Supplemental Figures
 
 ## Supplemental Figure: Distributions of all measured pleural proteins
