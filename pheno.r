@@ -38,8 +38,9 @@ pheno <- raw |>
             mutate(infect.bi.new = {
                 idx <- grep("X/renal/u|X/hepatic/u|X/cardiac/u", raw$final.diagnosis.1)
                 infect.bi[idx] <- 0
-sum(                infectsign(      }) |>)
-            mutate(comp.out = composite.outcome..lytics..surgery.or..3m.mortality)|, >
+				infect.bi
+            }) |>
+            mutate(comp.out = composite.outcome..lytics..surgery.or..3m.mortality)|>
 
 			relocate(patient.id, age, female, infect.fct, infect.num, infect.bi) |>
 
