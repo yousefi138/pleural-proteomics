@@ -1,12 +1,16 @@
 ## ----define models -------------------------------------------------------------
 model.vars <- list("infect.fct", "infect.num", "infect.bi",
-					 "comp.out", "infect.bi.new","female", "age")
+					 "comp.out", "infect.bi.new","female", "age",
+					 "mortality..3m.", "lytics.bi", "surgery.bi")
 model.vars <- c(model.vars, # crude 
 				list(c("infect.fct",  "female", "age"),
 					c("infect.num",  "female", "age"),
 					c("infect.bi",  "female", "age"),
 					c("comp.out",  "female", "age"),
-					c("infect.bi.new",  "female", "age"))
+					c("infect.bi.new",  "female", "age"),
+					c("mortality..3m.",  "female", "age"),
+					c("lytics.bi",  "female", "age"),
+					c("surgery.bi",  "female", "age"))					
 				)
 
 models <- 
