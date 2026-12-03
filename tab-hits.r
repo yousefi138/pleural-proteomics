@@ -9,9 +9,6 @@ eval.save.dir(dir$cache)
 projects <- c("pleural", "plasma")
 annot <- eval.ret(paste("annot", projects[1], sep="."))
 
-## res
-model <- "infect.bi.new.fulladj"
-
 hits <- do.call(rbind,
         sapply(projects, function(project){
                 ret <- eval.ret(paste("ret", project, sep="."))

@@ -21,6 +21,10 @@ message = FALSE,
 cache=FALSE)
 ```
 
+```{r set_model}
+model <- "comp.out.fulladj"
+```
+
 # Tables
 
 ## Table: Charactersistics of study participants with measuresd pleural fluid protein abundances 
@@ -35,7 +39,7 @@ knitr::kable(tab_mat, format = "html") |>
 	kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
 ```
 
-## Table: Pleural fluid and plasma protein abundances associated with pleural inflammation
+## Table: Pleural fluid and plasma protein abundances associated with adverse clinical outcome
 
 ```{r tab_hits, echo=F}
 source(file.path(paths$scripts, "tab-hits.r"))
@@ -47,7 +51,7 @@ knitr::kable(hits, digits = 2, row.names = FALSE)
 
 # Figures
 
-## Figures: Association of pleural fluid and plasma protein abundances with pleural inflammation 
+## Figures: Association of pleural fluid and plasma protein abundances with adverse clinical outcome 
 
 ```{r fig_assoc, echo=F}
 source(file.path(paths$scripts, "fig-assoc.r"))
