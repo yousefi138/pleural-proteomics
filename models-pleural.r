@@ -1,13 +1,17 @@
 ## ----define models -------------------------------------------------------------
 model.vars <- list("infect.fct", "infect.num", "infect.bi",
-					 "comp.out", "infect.bi.new","female", "age")
+					 "comp.out", "infect.bi.new","female", "age",
+					 "mortality..3m.", "lytics.bi", "surgery.bi")
 model.vars <- c(model.vars, # crude 
 				map(model.vars, ~c(.x, "plate")), # batch adjusted
 				list(c("infect.fct",  "female", "age", "plate"),
 					c("infect.num",  "female", "age", "plate"),
 					c("infect.bi",  "female", "age", "plate"),
 					c("comp.out",  "female", "age", "plate"),
-					c("infect.bi.new",  "female", "age", "plate"))
+					c("infect.bi.new",  "female", "age", "plate"),
+					c("mortality..3m.",  "female", "age", "plate"),
+					c("lytics.bi",  "female", "age", "plate"),
+					c("surgery.bi",  "female", "age", "plate"))
 				)
 
 models <- 
