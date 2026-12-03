@@ -56,6 +56,8 @@ pheno <- raw |>
 				infect.bi
             }) |>
             mutate(comp.out = composite.outcome..lytics..surgery.or..3m.mortality)|>
+			mutate(lytics.bi = ifelse(lytics == "Not recorded", NA, sign(lytics == "Y"))) |>
+			mutate(surgery.bi = ifelse(surgery == "Not recorded", NA, sign(surgery == "Y"))) |>
 
 			relocate(patient.id, age, female, infect.fct, infect.num, infect.bi) |>
 
@@ -84,3 +86,19 @@ table(pheno$infect.fct, grepl("utrue|bacterial", pheno$final.diagnosis.1))
 # count number of controls added to infect.bi.new
 table(pheno$infect.bi, pheno$infect.bi.new, useNA='ifany')
 
+# count the overlap between mortality, lytics, and surgery
+pheno |> count(mortality..3m., lytics.bi, surgery.bi)			
+# # A tibble: 11 × 4
+#    mortality..3m. lytics.bi surgery.bi     n
+#             <dbl>     <dbl>      <dbl> <int>
+#  1              0         0          0    85
+#  2              0         0          1    12
+#  3              0         1          0    16
+#  4              0         1          1     7
+#  5              0        NA          0     4
+#  6              0        NA          1     6
+#  7              0        NA         NA    94
+#  8              1         0          0    14
+#  9              1         1          0     2
+# 10              1        NA          1     1
+# 11              1        NA         NA    24
