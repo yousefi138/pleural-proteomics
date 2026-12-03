@@ -1,5 +1,5 @@
 ---
-title: "Association of pleural fluid and plasma proteins with pleural infection"
+title: "Association of pleural fluid and plasma proteins with adverse clinical outcome"
 subtitle: "Draft tables and figure"
 date: "`r format(Sys.time(), '%d %B %Y')`"
 author: Paul Yousefi
@@ -41,6 +41,18 @@ scatter
 ```
 
 # Tables
+
+## Table: Charactersistics of study participants with measuresd pleural fluid protein abundances 
+
+```{r tab_one, echo=F}
+project <- "pleural"
+source(file.path(paths$scripts, "tab-one.r"))
+```
+
+```{r }
+knitr::kable(tab_mat, format = "html") |>
+	kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = FALSE)
+```
 
 ## Table: Pleural fluid and plasma protein abundances associated with pleural inflammation
 
