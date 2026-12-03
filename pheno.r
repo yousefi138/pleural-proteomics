@@ -15,11 +15,26 @@ raw <- read_excel(file.path(dir$data,
                 # on 19 Nov. Files identical except for 
                 # "composite.outcome..lytics..surgery.or..3m.mortality"
                 # I checked by making that var NULL and running all.equal() on the dfs
-                "Proteomics Infection and Controls 18.11.25.xlsx")) 
+                "Proteomics Infection and Controls 21.4.26.xlsx")) 
 colnames(raw) <- colnames(raw) |>
                 make.names()|>
                 tolower()
 str(raw)
+
+## ----check.old -------------------------------------------------------------
+# updated to "Proteomics Infection and Controls 21.4.26.xlsx" on 3 dec 2026
+# below is checking which variables differ between old and new (i.e. raw)
+old <- read_excel(file.path(dir$data, "Proteomics Infection and Controls 18.11.25.xlsx"))
+colnames(old) <- colnames(old) |> make.names()|> tolower()
+
+# vars from old not in new
+setdiff(names(old), names(raw))
+# [1] "notes"
+
+#those from new not in old
+setdiff(names(raw), names(old))
+# [1] "complex.on.imaging" "fluid.ldh"          "fluid.glucose"     
+# [4] "serum.il.6"         "pleural.il.6"       "supar"
 
 ## ----make.pheno -------------------------------------------------------------
 pheno <- raw |>          
