@@ -21,25 +21,6 @@ message = FALSE,
 cache=FALSE)
 ```
 
-# Figures
-
-## Figures: Association of pleural fluid and plasma protein abundances with pleural inflammation 
-
-```{r fig_assoc, echo=F}
-source(file.path(paths$scripts, "fig-assoc.r"))
-```
-```{r}
-volcanos
-```
-
-```{r}
-scatter
-```
-
-```{r}
-# volcanos / scatter 
-```
-
 # Tables
 
 ## Table: Charactersistics of study participants with measuresd pleural fluid protein abundances 
@@ -64,6 +45,24 @@ source(file.path(paths$scripts, "tab-hits.r"))
 knitr::kable(hits, digits = 2, row.names = FALSE)
 ```
 
+# Figures
+
+## Figures: Association of pleural fluid and plasma protein abundances with pleural inflammation 
+
+```{r fig_assoc, echo=F}
+source(file.path(paths$scripts, "fig-assoc.r"))
+```
+```{r}
+volcanos
+```
+
+```{r}
+scatter
+```
+
+```{r}
+# volcanos / scatter 
+```
 
 # Supplemental Figures
 
